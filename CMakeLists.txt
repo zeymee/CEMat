@@ -1,37 +1,28 @@
-cmake_minimum_required(VERSION 3.25)
-
+cmake_minimum_required(VERSION 3.20)
 project(CEMat VERSION 0.1.0 LANGUAGES CXX)
 
-file(GLOB CEMAT_SOURCES CONFIGURE_DEPENDS
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
 )
-
-add_executable(CEMatTests
-    test/test.cpp
-    ${CEMAT_SOURCES}
+file(GLOB_RECURSE HEADERS CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/*.hpp"
 )
 
-target_include_directories(CEMatTests
-    PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}/include"
+add_library(CEMat STATIC
+    ${SOURCES}
+    ${HEADERS}
 )
 
-target_compile_features(CEMatTests PRIVATE cxx_std_23)
+target_include_directories(CEMat PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>
+)
 
-if(MSVC)
-    target_compile_options(CEMatTests PRIVATE
-        /W4
-        /permissive-
-        /arch:AVX2
-        $<$<CONFIG:Debug>:/Od>
-        $<$<CONFIG:Debug>:/Zi>
-        $<$<CONFIG:Release>:/O2>
-    )
-endif()
+target_compile_features(CEMat PUBLIC cxx_std_23)
 
-set_target_properties(CEMatTests PROPERTIES
+set_target_properties(CEMat PROPERTIES
     CXX_EXTENSIONS OFF
-    MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL"
 )
-enable_testing()
-add_test(NAME CEMatTests COMMAND CEMatTests)
