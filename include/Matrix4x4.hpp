@@ -97,6 +97,18 @@ public:
 		std::endl;
 	}
 
+	void cpy(void* dest) const
+	{
+		unroll_for<4>([&](size_t i)
+		{
+			float* fdest = static_cast<float*>(dest);
+			fdest[i * 4 + 0] = m_[i].x;
+			fdest[i * 4 + 1] = m_[i].y;
+			fdest[i * 4 + 2] = m_[i].z;
+			fdest[i * 4 + 3] = m_[i].w;
+		});
+	}
+
 	Matrix4x4 operator*(const Matrix4x4& other);
 	Matrix4x4 operator*(const Matrix4x4T<Matrix4x4>& other);
 

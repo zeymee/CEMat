@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <type_traits>
+#include <array>
 
 #if defined(__GNUC__) || defined(__clang__)
 #define __FORCEINLINE inline __attribute__((always_inline))
